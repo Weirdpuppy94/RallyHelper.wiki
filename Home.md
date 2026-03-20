@@ -57,10 +57,7 @@ If you experience issues, try disabling LazyPig.
 ---
 
 ## 🧭 **Navigation**
-- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – planned features, ideas, and development goals  
-- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – common questions and troubleshooting  
-- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – version history  
-- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – all `/rally` commands  
+ 
 
 ---
 
