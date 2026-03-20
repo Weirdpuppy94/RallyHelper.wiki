@@ -1,74 +1,76 @@
-# 🗺️ **RallyHelper Roadmap (2026)**
+# 🐢 **RallyHelper – Lightweight World Buff Tracker for Turtle WoW**
 
-## **✔️ Completed**
-- Reliable detection of Ony/Nef/ZG/Rend/DMF NPC yells  
-- Multi‑user confirmation system for safe event verification  
-- Unconfirmed event tracking  
-- Minimap button with drag & resize options  
-- Clean and lightweight UI for quick timer overview  
-- Defensive code to survive broken Lua environments (SuperAPI, LazyPig, etc.)  
-- Zero chat spam — only essential sync messages  
-- **New in 1.2:** Request‑based timer synchronization (REQ/TIMER\_*)  
-- **New in 1.2:** 5‑player verification for sync events  
+RallyHelper is a **minimalistic, safe, and community‑friendly** world buff tracker designed specifically for **Turtle WoW**.  
+It focuses on **accuracy, transparency, and zero spam**, without any unnecessary features or heavy UI frameworks.
 
 ---
 
-## **🔧 In Progress**
-### **1. Improved UI layout**
-- Cleaner timer grouping  
-- Optional compact mode  
-- Better color coding for ready / cooldown / unconfirmed  
-- More consistent spacing and alignment  
-
-### **2. More robust event parsing**
-- Additional safety checks for edge‑case yell variations  
-- Better handling of Turtle‑specific NPC text  
-- More resilient parsing in addon‑damaged environments  
-
-### **3. Internal performance improvements**
-- Reduced table churn in verification logic  
-- Faster event processing  
-- Even safer string handling and sanitization  
+## ⭐ **What RallyHelper Does**
+- Tracks **Onyxia**, **Nefarian**, **ZG Heart**, **DMF**, and **Warchief’s Blessing**  
+- Detects NPC yells reliably (Stormwind & Orgrimmar)  
+- Confirms events only when **multiple players** agree  
+- Shows a clean, compact UI with cooldowns and last‑seen timers  
+- Shares timers safely through a dedicated channel  
+- Survives broken Lua environments (SuperAPI, LazyPig, etc.)  
+- Stays lightweight — no map markers, no warnings, no noise  
 
 ---
 
-## **📌 Planned**
-### **1. Optional sound or screen ping for confirmed events**
-*(Off by default — RallyHelper stays lightweight.)*
+## 🔄 **How Synchronization Works**
+RallyHelper uses a **multi‑user verification system**:
 
-### **2. Export/Share options**
-- Share all timers in one message  
-- Optional guild‑only share mode  
-- Cleaner formatting for chat output  
+- Yell‑based events → require **2 confirmations**  
+- Sync‑based events (TIMER\_*) → require **5 confirmations**  
+- Prevents fake timers, ghost timers, and manipulation  
+- Ensures only widely‑agreed data is accepted  
 
-### **3. DMF improvements**
-- Better zone detection  
-- Optional reminder when DMF is active  
-- More reliable detection of DMF NPCs  
+Players can request timers manually:
 
-### **4. Localization support**
-- EN/DE/ES/FR community translations  
-- Optional language auto‑detection  
+```
+/rally request
+```
+
+Or automatically on login.
 
 ---
 
-## **💡 Ideas under consideration**
-*(Not promised — depends on community interest)*
+## ⚠️ **Known Addon Incompatibilities**
+### **LazyPig**
+LazyPig modifies global Lua functions and chat hooks, which can interfere with RallyHelper’s event parsing.
 
-- Small “history” panel showing the last 5 confirmed events  
-- Optional integration hooks for other buff‑tracking addons  
-- API endpoints for addon authors (e.g., `RallyHelper_GetTimers()`)  
-- Optional “trusted guild mode” with lower verification thresholds  
+Symptoms include:
+
+- Timers not syncing  
+- Confirm events not processed  
+- REQ/TIMER sync not working  
+
+If you experience issues, try disabling LazyPig.
 
 ---
 
-## **❌ Not planned**
-To keep RallyHelper clean and simple:
+## 📦 **Installation**
+1. Download the latest release from GitHub  
+2. Extract into your Turtle WoW `Interface/AddOns` folder  
+3. Ensure the folder is named **RallyHelper**  
+4. Launch the game — RallyHelper joins its channel automatically  
 
-- No worldbuff warnings like “Go to Stormwind now”  
-- No buff planning or buff rotation tools  
-- No map markers or routes  
-- No heavy UI frameworks or configuration windows  
-- No server‑time manipulation or hidden logic  
+---
 
-RallyHelper remains a **lightweight, transparent tracker**, not a worldbuff guide.
+## 🧭 **Navigation**
+- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – planned features, ideas, and development goals  
+- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – common questions and troubleshooting  
+- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – version history  
+- **`[Anscheinend war das Ergebnis nicht sicher anzuzeigen. Lassen Sie uns die Dinge ändern und etwas anderes ausprobieren!]`** – all `/rally` commands  
+
+---
+
+## ❤️ **Philosophy**
+RallyHelper is intentionally:
+
+- lightweight  
+- transparent  
+- safe  
+- community‑driven  
+
+It will **never** become a worldbuff guide, planner, or warning system.  
+It stays a **simple, reliable tracker** — nothing more.
