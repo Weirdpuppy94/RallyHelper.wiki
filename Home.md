@@ -1,30 +1,34 @@
-# 🗺️ RallyHelper Roadmap (2026)
+# 🗺️ **RallyHelper Roadmap (2026)**
 
 ## **✔️ Completed**
 - Reliable detection of Ony/Nef/ZG/Rend/DMF NPC yells  
-- Confirmation system with multi‑user verification  
-- Unconfirmed event warnings  
+- Multi‑user confirmation system for safe event verification  
+- Unconfirmed event tracking  
 - Minimap button with drag & resize options  
-- Clean UI for quick timer overview  
+- Clean and lightweight UI for quick timer overview  
 - Defensive code to survive broken Lua environments (SuperAPI, LazyPig, etc.)  
-- Lightweight design with zero chat spam  
+- Zero chat spam — only essential sync messages  
+- **New in 1.2:** Request‑based timer synchronization (REQ/TIMER\_*)  
+- **New in 1.2:** 5‑player verification for sync events  
 
 ---
 
 ## **🔧 In Progress**
 ### **1. Improved UI layout**
-- Cleaner timer display  
+- Cleaner timer grouping  
 - Optional compact mode  
 - Better color coding for ready / cooldown / unconfirmed  
+- More consistent spacing and alignment  
 
 ### **2. More robust event parsing**
-- Additional safety checks for edge‑case yells  
-- Better handling of Turtle‑specific NPC text variations  
+- Additional safety checks for edge‑case yell variations  
+- Better handling of Turtle‑specific NPC text  
+- More resilient parsing in addon‑damaged environments  
 
 ### **3. Internal performance improvements**
-- Less table churn  
-- Faster verification logic  
-- Even safer string handling  
+- Reduced table churn in verification logic  
+- Faster event processing  
+- Even safer string handling and sanitization  
 
 ---
 
@@ -35,22 +39,26 @@
 ### **2. Export/Share options**
 - Share all timers in one message  
 - Optional guild‑only share mode  
+- Cleaner formatting for chat output  
 
 ### **3. DMF improvements**
 - Better zone detection  
 - Optional reminder when DMF is active  
+- More reliable detection of DMF NPCs  
 
 ### **4. Localization support**
 - EN/DE/ES/FR community translations  
+- Optional language auto‑detection  
 
 ---
 
 ## **💡 Ideas under consideration**
 *(Not promised — depends on community interest)*
 
-- Small “history” panel for last 5 events  
-- Optional integration with other buff‑tracking addons  
-- API hooks for other addon authors  
+- Small “history” panel showing the last 5 confirmed events  
+- Optional integration hooks for other buff‑tracking addons  
+- API endpoints for addon authors (e.g., `RallyHelper_GetTimers()`)  
+- Optional “trusted guild mode” with lower verification thresholds  
 
 ---
 
@@ -58,9 +66,9 @@
 To keep RallyHelper clean and simple:
 
 - No worldbuff warnings like “Go to Stormwind now”  
-- No buff timers or buff planning  
+- No buff planning or buff rotation tools  
 - No map markers or routes  
-- No heavy UI frameworks  
+- No heavy UI frameworks or configuration windows  
+- No server‑time manipulation or hidden logic  
 
-RallyHelper stays a **lightweight tracker**, not a worldbuff guide.
-
+RallyHelper remains a **lightweight, transparent tracker**, not a worldbuff guide.
