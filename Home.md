@@ -57,7 +57,12 @@ If you experience issues, try disabling LazyPig.
 ---
 
 ## 🧭 **Navigation**
- 
+
+- [FAQ](FAQ)
+- [Commands](Commands)
+- [Troubleshooting](Troubleshooting)
+- [Roadmap](Roadmap)
+
 
 ---
 
