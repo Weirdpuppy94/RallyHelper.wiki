@@ -1,7 +1,7 @@
 # 🧭 **RallyHelper Commands**
 
 RallyHelper keeps its command set intentionally small and easy to remember.  
-All commands start with:
+All commands begin with:
 
 ```
 /rally
@@ -11,85 +11,85 @@ All commands start with:
 
 ## 📌 **Core Commands**
 
-### **`/rally`**
+### **`/rally`**  
 Opens or closes the main RallyHelper UI window.
 
 ---
 
-### **`/rally status`**
+### **`/rally status`**  
 Prints all current timers to your chat window:
 
-- Ony SW / OG  
-- Nef SW / OG  
+- Onyxia (SW / OG)  
+- Nefarian (SW / OG)  
 - ZG last drop  
 - DMF last seen  
 - Warchief’s Blessing  
 
-Useful when you want a quick text‑only overview.
+Perfect for a quick text‑only overview.
 
 ---
 
-### **`/rally share`**
-Inserts your current timers into the chat edit box.
-
-You can then press **Enter** to share them with:
+### **`/rally share`**  
+Inserts your current timers into the chat edit box.  
+You decide where to send them:
 
 - guild  
 - party  
 - raid  
-- or any channel you choose  
+- any channel  
 
-RallyHelper never sends messages automatically — *you* decide where to post.
+RallyHelper **never** sends messages automatically — *you* stay in control.
 
 ---
 
-### **`/rally request`**
+### **`/rally request`**  
 Requests timers from other RallyHelper users in the channel.
 
-Triggers:
+Workflow:
 
-- `REQ` → other players respond with `TIMER_*`  
-- Requires 5 confirmations to accept sync timers  
-- Safe, lightweight, and non‑spammy  
+- You send `REQ`  
+- Other players respond with their timers  
+- RallyHelper accepts only verified events  
+- Lightweight, safe, and non‑spammy  
 
 ---
 
 ## 🛠️ **UI & Settings**
 
-### **`/rally lock`**
+### **`/rally lock`**  
 Toggles UI locking.
 
-- **Locked** → cannot move the window  
-- **Unlocked** → drag freely  
+- **Locked** → window cannot be moved  
+- **Unlocked** → freely draggable  
 
 ---
 
-### **`/rally reset`**
-Resets UI position and size to defaults.
-
-Useful if the window ends up off‑screen or after changing resolution.
+### **`/rally reset`**  
+Resets UI position and size to defaults.  
+Useful after resolution changes or if the window ends up off‑screen.
 
 ---
 
-### **`/rally debug`**
-Prints internal debug information:
+### **`/rally debug`**  
+Toggles debug output.
 
-- last confirmed events  
+Debug mode shows:
+
+- received events  
+- sync verification  
 - timestamps  
-- DMF/ZG detection info  
-- internal state useful for troubleshooting  
+- DMF/ZG detection  
+- unconfirmed events  
+- internal state  
 
-This command is optional and mostly for advanced users or developers.
+Intended for developers, testers, or troubleshooting.
 
 ---
 
 ## 🧪 **Developer / Testing Commands**
 
-*(These are not required for normal gameplay but useful for addon authors or testers.)*
-
-### **`/rally users`**
-Shows how many RallyHelper users were active in the last 60 seconds.
-
+### **`/rally users`**  
+Shows how many RallyHelper users were active in the last 60 seconds.  
 Useful for checking channel population.
 
 ---
@@ -102,15 +102,15 @@ The minimap button supports several shortcuts:
 - **Right‑click** → print status  
 - **Shift + Left‑click** → share timers  
 - **Alt + Click** → resize UI  
-- **Alt + Drag** → move minimap button  
+- **Alt + Drag** → move the minimap button  
+- **Middle‑click** → open the Unconfirmed Buffs window  
 
 ---
 
 ## ❤️ **Philosophy**
-RallyHelper keeps its command set intentionally small:
 
-- no configuration windows  
+RallyHelper stays intentionally minimal:
+
 - no complex menus  
+- no configuration windows  
 - no hidden features  
-
-Just clean, simple, reliable commands that do exactly what they say.
