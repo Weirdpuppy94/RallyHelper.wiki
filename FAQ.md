@@ -1,7 +1,7 @@
 # ❓ **RallyHelper – FAQ**
 
 ## **What does RallyHelper actually do?**
-RallyHelper tracks the major world buff events on Turtle WoW:
+RallyHelper tracks all major world‑buff events on Turtle WoW:
 
 - Onyxia  
 - Nefarian  
@@ -9,64 +9,65 @@ RallyHelper tracks the major world buff events on Turtle WoW:
 - Warchief’s Blessing  
 - Darkmoon Faire  
 
-It listens for NPC yells, confirms events with other players, and shows a clean UI with cooldowns and last‑seen timers.
+It listens for NPC yells, verifies events with other players, and displays clean cooldown and last‑seen timers.
 
 ---
 
 ## **How does RallyHelper synchronize timers?**
-RallyHelper uses a **multi‑user verification system** to prevent fake or incorrect timers.
+RallyHelper uses a **multi‑user verification system** to prevent fake or incorrect data.
 
 - Yell‑based events → require **2 confirmations**  
-- Sync‑based events (TIMER\_*) → require **5 confirmations**
+- Sync‑based events (`TIMER_*`) → require **5 confirmations**
 
-This ensures that only widely‑agreed data is accepted.
+This ensures only widely‑agreed events are accepted.
 
-You can request timers manually:
+You can manually request timers with:
 
 ```
 /rally request
 ```
 
-Or let RallyHelper request them automatically on login.
+RallyHelper also requests timers automatically on login.
 
 ---
 
 ## **Why do I see “ready” even though I got the buff?**
 Because RallyHelper only stores **confirmed** events.
 
-If you were the **only** player who sent the event (or the only RallyHelper user nearby), the addon cannot confirm it.
+If you were the **only** RallyHelper user present, the addon cannot confirm the timestamp.
 
-You will see:
+Meaning:
 
 - **ready** → no confirmed timer  
-- **unconfirmed** → not enough confirmations yet  
+- **unconfirmed** → event seen, but not enough confirmations  
 - **cooldown** → confirmed timer running  
 
 ---
 
-## **Why do I not see unconfirmed events?**
-Unconfirmed events are only shown when:
+## **Why don’t I see unconfirmed events?**
+Unconfirmed events appear only when:
 
-- you **do not** have a confirmed timer  
+- you **do not** already have a confirmed timer  
 - and the event came from **another player**
 
-Your own events are **never** shown as unconfirmed to avoid confusion.
+Your own events are never shown as unconfirmed to avoid confusion.
 
 ---
 
-## **Why are my timers different from another player’s timers?**
-Because:
+## **Why are my timers different from someone else’s?**
+Several reasons:
 
-- you may have different confirmed events  
-- you may have received different TIMER\_* sync messages  
-- one of you may have been present for a yell the other missed  
-- one of you may have LazyPig or another conflicting addon active  
+- different confirmed events  
+- different `TIMER_*` sync messages received  
+- one player was present for a yell the other missed  
+- conflicting addons (LazyPig, GetHead, etc.)  
+- channel desync or late login  
 
 RallyHelper never overwrites a confirmed timer unless enough players agree.
 
 ---
 
-## **Why does the addon use a separate channel?**
+## **Why does RallyHelper use a separate channel?**
 To avoid:
 
 - chat spam  
@@ -76,11 +77,11 @@ To avoid:
 
 The channel is lightweight and only used for:
 
-- REQ  
-- TIMER\_*  
+- `REQ`  
+- `TIMER_*`  
 - confirmation messages  
 
-No unnecessary traffic.
+Nothing else.
 
 ---
 
@@ -91,37 +92,40 @@ LazyPig modifies:
 
 - global `string.*` functions  
 - chat event hooks  
-- channel parsing logic  
+- channel parsing  
 
 This can break RallyHelper’s ability to:
 
-- parse events  
-- confirm timers  
-- synchronize data  
+- parse sync messages  
+- confirm events  
+- detect yells  
+- share timers  
 
-If timers do not sync correctly, try disabling LazyPig.
+If timers behave inconsistently, try disabling LazyPig.
 
 ---
 
 ## **Does RallyHelper use server time?**
-No.  
+No.
+
 RallyHelper uses **only real events**:
 
 - NPC yells  
-- confirmed sync messages  
+- verified sync messages  
 - DMF NPC detection  
 
 No server‑time tricks, no guessing, no hidden logic.
 
 ---
 
-## **Does RallyHelper send spam to other players?**
-No.  
+## **Does RallyHelper send spam?**
+No.
+
 It only sends:
 
-- REQ (when you ask for timers)  
-- TIMER\_* (when responding to a request)  
-- confirmation messages (minimal, sanitized)  
+- `REQ` (when you request timers)  
+- `TIMER_*` (when responding to a request)  
+- minimal confirmation messages  
 
 Everything else is local.
 
@@ -130,7 +134,7 @@ Everything else is local.
 ## **How do I move or resize the UI?**
 - Drag the window normally  
 - Use the minimap button  
-- Alt‑click the minimap button to resize  
+- **Alt‑click** the minimap button to resize  
 - `/rally lock` toggles locking  
 
 ---
@@ -142,7 +146,7 @@ Use:
 /rally share
 ```
 
-This inserts a formatted timer summary into your chat box.
+This inserts a formatted summary into your chat box.
 
 ---
 
@@ -153,15 +157,15 @@ Use:
 /rally reset
 ```
 
-This resets UI position and size.
+Resets UI position and size.
 
 ---
 
-## **Where are the timers stored?**
+## **Where are timers stored?**
 In your SavedVariables:
 
 ```
-WTF/Account/<Name>/SavedVariables/RallyHelper.lua
+WTF/Account/<AccountName>/SavedVariables/RallyHelper.lua
 ```
 
 Timers persist across sessions.
@@ -171,7 +175,7 @@ Timers persist across sessions.
 ## **Does RallyHelper work without other players?**
 Yes — but only for:
 
-- yells  
+- NPC yells  
 - DMF detection  
 - your own events  
 
@@ -180,6 +184,6 @@ Sync requires other RallyHelper users.
 ---
 
 ## **Will RallyHelper ever add warnings or buff planning?**
-No.  
-RallyHelper stays intentionally lightweight and will never become a worldbuff guide.
+No.
 
+RallyHelper stays intentionally lightweight and will never become a world‑buff planner or alert addon.
