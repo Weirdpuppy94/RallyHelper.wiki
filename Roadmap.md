@@ -1,6 +1,6 @@
 # 🗺️ **RallyHelper Roadmap (2026)**
 
-## **✔️ Completed**
+## ✔️ **Completed**
 - Reliable detection of Ony/Nef/ZG/Rend/DMF NPC yells  
 - Multi‑user confirmation system for safe event verification  
 - Unconfirmed event tracking  
@@ -8,16 +8,17 @@
 - Clean and lightweight UI for quick timer overview  
 - Defensive code to survive broken Lua environments (SuperAPI, LazyPig, etc.)  
 - Zero chat spam — only essential sync messages  
-- **New in 1.2:** Request‑based timer synchronization (REQ/TIMER\_*)  
+- **New in 1.2:** Request‑based timer synchronization (REQ / TIMER_*)  
 - **New in 1.2:** 5‑player verification for sync events  
 
 ---
 
-## **🔧 In Progress**
+## 🔧 **In Progress**
+
 ### **1. Improved UI layout**
-- Cleaner timer grouping  
+- Cleaner grouping of timers  
 - Optional compact mode  
-- Better color coding for ready / cooldown / unconfirmed  
+- Better color coding (ready / cooldown / unconfirmed)  
 - More consistent spacing and alignment  
 
 ### **2. More robust event parsing**
@@ -32,12 +33,13 @@
 
 ---
 
-## **📌 Planned**
-### **1. Optional sound or screen ping for confirmed events**
+## 📌 **Planned**
+
+### **1. Optional sound or screen ping for confirmed events**  
 *(Off by default — RallyHelper stays lightweight.)*
 
-### **2. Export/Share options**
-- Share all timers in one message  
+### **2. Export / Share options**
+- Share all timers in a single message  
 - Optional guild‑only share mode  
 - Cleaner formatting for chat output  
 
@@ -47,13 +49,13 @@
 - More reliable detection of DMF NPCs  
 
 ### **4. Localization support**
-- EN/DE/ES/FR community translations  
-- Optional language auto‑detection  
+- EN / DE / ES / FR community translations  
+- Optional automatic language detection  
 
 ---
 
-## **💡 Ideas under consideration**
-*(Not promised — depends on community interest)*
+## 💡 **Ideas Under Consideration**  
+*(Not guaranteed — depends on community interest.)*
 
 - Small “history” panel showing the last 5 confirmed events  
 - Optional integration hooks for other buff‑tracking addons  
@@ -62,14 +64,14 @@
 
 ---
 
-## **❌ Not planned**
+## ❌ **Not Planned**
+
 To keep RallyHelper clean and simple:
 
 - No worldbuff warnings like “Go to Stormwind now”  
-- No buff planning or buff rotation tools  
+- No buff planning or rotation tools  
 - No map markers or routes  
 - No heavy UI frameworks or configuration windows  
 - No server‑time manipulation or hidden logic  
 
 RallyHelper remains a **lightweight, transparent tracker**, not a worldbuff guide.
-
